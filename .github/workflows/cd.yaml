@@ -1,0 +1,43 @@
+
+name: Wisecow CD Pipeline
+
+on:
+  workflow_run:
+    workflows: ["Wisecow CI Pipeline"]
+    types:
+      - completed
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+
+    runs-on: [self-hosted, Windows, X64]
+
+    steps:
+      - name: Verify Kubernetes connection
+        shell: powershell
+        run: |
+          kubectl config current-context
+          kubectl get nodes
+
+      - name: Deploy new Docker image
+        shell: powershell
+        env:
+          IMAGE_TAG: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          $image = "sethunaathan/wisecow-app:$env:IMAGE_TAG"
+
+          Write-Host "Deploying image: $image"
+
+          kubectl set image deployment/wisecow-deployment wisecow=$image
+
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+
+          kubectl rollout status deployment/wisecow-deployment --timeout=180s
