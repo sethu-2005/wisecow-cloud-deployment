@@ -1,0 +1,4 @@
+2026-12-26 18:07:34,540 - ERROR - DOWN - Application unavailable: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+2026-12-26 18:08:48,342 - INFO - UP - Application is responding. HTTP Status: 200
+2026-12-26 18:25:22,881 - INFO - UP - Application is responding. HTTP Status: 200
+2026-12-26 18:26:20,372 - ERROR - DOWN - Application unavailable: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
